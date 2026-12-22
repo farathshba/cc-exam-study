@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISC2 CC Study — Farath</title>
+<meta name="description" content="Unofficial ISC2 Certified in Cybersecurity (CC) study aid: lessons, flashcards, quizzes, memorize tables and an 8-day cram plan.">
+<style>
+:root{--bg:#0f141b;--panel:#171f2a;--panel2:#1d2836;--text:#e8eef6;--muted:#9fb0c3;--line:#2b3a4d;--accent:#4da3ff;--accent2:#2fbf71;--warn:#ffb020;--bad:#ff5c5c;--chip:#223146;--radius:14px}
+html[data-theme="light"]{--bg:#f4f7fb;--panel:#ffffff;--panel2:#eef3f9;--text:#16222f;--muted:#5a6b7d;--line:#d5dfea;--accent:#1464c8;--accent2:#128a4c;--warn:#9a6500;--bad:#c62828;--chip:#e3ecf7}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:var(--accent)}button,input,select{font:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:16px}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.2rem;margin:0 0 10px}h3{margin:14px 0 6px;font-size:1rem}
+.sub{color:var(--muted);font-size:.92rem}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+nav button,.btn{background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+nav button[aria-selected="true"],.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.good{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.btn.warn{background:var(--warn);color:#111;border-color:var(--warn)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+section.view{display:none;padding:18px 0 40px}section.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.big{font-size:1.9rem;font-weight:700;line-height:1.15}
+.bar{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent2);width:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.spacer{flex:1}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.82rem;color:var(--muted)}
+.lesson{margin-bottom:12px}.lesson.done{border-color:var(--accent2)}
+.lesson ul{margin:6px 0;padding-left:20px}.trap{background:var(--panel2);border-left:4px solid var(--warn);padding:8px 12px;border-radius:8px}
+.memorize{border-left:4px solid var(--accent);background:var(--panel2);padding:8px 12px;border-radius:8px}
+.flash{min-height:220px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;font-size:1.25rem;padding:28px}
+.flash .hint{font-size:.85rem;color:var(--muted);margin-top:14px}
+select,input[type="search"]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}
+.opt.correct{border-color:var(--accent2);background:rgba(47,191,113,.16)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,92,92,.14)}
+.opt:disabled{cursor:default;opacity:.92}
+.feedback{border-radius:10px;padding:12px;margin-top:10px;background:var(--panel2)}
+table{width:100%;border-collapse:collapse;margin:10px 0 20px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:.94rem}
+th{background:var(--panel2)}
+.tablewrap{overflow-x:auto}
+.plan li{margin-bottom:8px}.muted{color:var(--muted)}.small{font-size:.88rem}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;padding:18px 0 34px}
+.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:var(--panel2);font-size:.85em}
+@media(max-width:640px){.big{font-size:1.5rem}.flash{font-size:1.1rem;min-height:180px}h1{font-size:1.15rem}}
+@media print{header,footer,.noprint{display:none!important}section.view{display:none!important}#view-cheat{display:block!important}body{background:#fff;color:#000}.card,table{background:#fff}th,td{border-color:#999}th{background:#eee}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="topbar"><div><h1>ISC2 CC Study</h1><div class="sub">Hi Farath — exam Thu 31 Dec 2026, 11:00am SGT. Short daily reps beat one big cram.</div></div>
+<div class="row"><input type="search" id="searchBox" placeholder="Search notes & cards…" aria-label="Search notes and flashcards">
+<button class="btn" id="themeBtn" aria-label="Toggle dark or light theme">☀️ / 🌙</button></div></div>
+<nav role="tablist" aria-label="Study sections">
+<button role="tab" data-view="dash" aria-selected="true">Dashboard</button>
+<button role="tab" data-view="learn" aria-selected="false">Learn</button>
+<button role="tab" data-view="cards" aria-selected="false">Flashcards</button>
+<button role="tab" data-view="quiz" aria-selected="false">Quiz</button>
+<button role="tab" data-view="tables" aria-selected="false">Memorize Tables</button>
+<button role="tab" data-view="plan" aria-selected="false">8-Day Plan</button>
+<button role="tab" data-view="cheat" aria-selected="false">Cheat Sheet</button>
+</nav>
+<div id="searchResults" aria-live="polite"></div>
+</div></header>
+<main class="wrap">
+
+<section class="view active" id="view-dash" aria-label="Dashboard">
+<div class="grid">
+<div class="card"><div class="sub">Exam countdown</div><div class="big" id="countdown">—</div><div class="sub">31 Dec 2026 · 11:00am Asia/Singapore · arrive 10:30am, two IDs</div></div>
+<div class="card"><div class="sub">Overall mastery</div><div class="big" id="mastery">0%</div><div class="bar"><i id="masteryBar"></i></div><div class="sub" id="masteryNote"></div></div>
+<div class="card"><div class="sub">Flashcards due</div><div class="big" id="dueCount">0</div><button class="btn primary" data-goto="cards">Review due cards</button></div>
+<div class="card"><div class="sub">Quiz best score</div><div class="big" id="bestScore">—</div><div class="sub" id="lastScore"></div><button class="btn" data-goto="quiz">Take a quiz</button></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>Domain progress</h2><div id="domainProgress"></div></div>
+<div class="card" style="margin-top:12px"><h2>Continue studying</h2><p id="continueText" class="muted"></p>
+<div class="row"><button class="btn primary" id="continueBtn">Continue next lesson</button>
+<a class="btn" style="text-decoration:none" href="https://www.youtube.com/watch?v=DAqGgQyUP54" target="_blank" rel="noopener">▶ Full video (CertCrush)</a>
+<button class="btn" id="resetBtn">Reset progress</button></div>
+<p class="small muted">Progress saves on this device only (localStorage). Keyboard: <span class="kbd">1</span>–<span class="kbd">7</span> switch tabs, <span class="kbd">Space</span> flip card, <span class="kbd">K</span> know, <span class="kbd">L</span> still learning.</p></div>
+</section>
+
+<section class="view" id="view-learn" aria-label="Learn"><h2>Learn — chapters by domain</h2>
+<p class="muted">Original short notes following the video's chapter structure. Watch links jump to that timestamp. Mark each lesson complete when you can say the “must memorize” line from memory.</p>
+<div id="lessons"></div></section>
+
+<section class="view" id="view-cards" aria-label="Flashcards"><h2>Flashcards</h2>
+<div class="row"><label>Domain <select id="cardDomain"><option value="0">All domains</option><option value="1">1 · Security Principles</option><option value="2">2 · BC / DR / IR</option><option value="3">3 · Access Controls</option><option value="4">4 · Network Security</option><option value="5">5 · Security Operations</option></select></label>
+<button class="btn" id="shuffleBtn">Shuffle</button><span class="chip" id="cardPos"></span><span class="chip" id="cardDueChip"></span></div>
+<div class="card flash" id="flashCard" tabindex="0" role="button" aria-label="Flashcard. Press Space or tap to flip."></div>
+<div class="row" style="margin-top:12px"><button class="btn warn" id="stillBtn">Still learning (L)</button>
+<button class="btn good" id="knowBtn">Know it (K)</button><span class="spacer"></span>
+<button class="btn" id="prevCard">← Prev</button><button class="btn" id="nextCard">Next →</button></div>
+<p class="small muted">Spaced repetition: “Know it” pushes the card out (1 → 3 → 7 → 14 days). “Still learning” brings it back in ~10 minutes. Due cards come first.</p></section>
+
+<section class="view" id="view-quiz" aria-label="Quiz"><h2>Quiz</h2>
+<div class="row"><button class="btn primary" id="instantBtn">Instant feedback · 10 questions</button>
+<button class="btn" id="mockBtn">Timed mock · 25 questions · 30 min</button>
+<span class="chip" id="quizTimer" hidden></span><span class="chip" id="quizPos"></span></div>
+<div id="quizArea" style="margin-top:14px"><p class="muted">Pick a mode. Instant mode explains every answer. Mock mode hides answers until the end, like exam day — aim for 80%+.</p></div>
+</section>
+
+<section class="view" id="view-tables" aria-label="Memorize tables"><h2>Memorize tables</h2><div id="tables"></div></section>
+
+<section class="view" id="view-plan" aria-label="8-day cram plan"><h2>8-day cram plan · 23–30 Dec (travel-friendly)</h2>
+<p class="muted">Built for Bintan/Batam days: 30–60 focused minutes, mostly phone-friendly. Full mock on 29 Dec, light touch on 30 Dec.</p>
+<div class="card"><ol class="plan">
+<li><strong>Wed 23 Dec — travel day (light, ~30 min).</strong> Watch 0:00–22:14 (How to Pass, CIA, Risk, Controls). Flashcards: Domain 1, first pass. Sleep early.</li>
+<li><strong>Thu 24 Dec — movie day (~45 min).</strong> Ethics, Governance, Incident Response, BC vs DR (22:14–47:55). Flashcards Domain 2. 10-question instant quiz.</li>
+<li><strong>Fri 25 Dec — slow family day (~60 min).</strong> Access Control block (47:55–1:07:39): basics, physical, DAC/MAC/RBAC. Flashcards Domain 3. Memorize the access-model table.</li>
+<li><strong>Sat 26 Dec — beach day (~45 min).</strong> Networking + Ports (1:07:39–1:20:25). Drill the ports table until automatic. Flashcards Domain 4.</li>
+<li><strong>Sun 27 Dec (~60 min).</strong> Network Threats + Defences (1:20:25–1:34:02), then Data Security &amp; Crypto (1:34:02). Instant quiz 10; review every miss.</li>
+<li><strong>Mon 28 Dec (~60 min).</strong> Hardening + Policies/Training (1:41:06–1:54:03), Domain 1 Review (1:54:03). Flashcards: due cards only. Confusable-pairs table.</li>
+<li><strong>Tue 29 Dec — mock day.</strong> Morning: full timed mock (25 questions here, then the video Practice Exam at 2:43:41 if time). Review misses by domain, re-watch only weak chapters (Domains 1–3 Review 2:04:51, Domain 4 Review 2:18:58, Exam Traps 2:32:32). Pack IDs tonight.</li>
+<li><strong>Wed 30 Dec — back in SG, light only (~30 min).</strong> Cheat sheet read-through, due flashcards, ports table once. No new material. Early night.</li>
+<li><strong>Thu 31 Dec — exam 11:00am.</strong> Arrive 10:30am, two valid IDs (one photo, no digital IDs). Read each question twice; eliminate two options first.</li>
+</ol></div></section>
+
+<section class="view" id="view-cheat" aria-label="Cheat sheet"><div class="row noprint"><h2 style="margin:0">Print cheat sheet</h2><span class="spacer"></span><button class="btn primary" onclick="window.print()">Print / Save PDF</button></div>
+<div id="cheat"></div></section>
+</main>
+<footer><div class="wrap">Unofficial study aid, written in original words. Video: <a href="https://www.youtube.com/watch?v=DAqGgQyUP54" target="_blank" rel="noopener">ISC2 CC Full Course (2026) — CertCrush on YouTube</a>. Official outline: <a href="https://www.isc2.org/certifications/cc" target="_blank" rel="noopener">ISC2 Certified in Cybersecurity (CC)</a>. Always check the official ISC2 exam outline — it wins over any video or notes, including these.</div></footer>
+<script>
+"use strict";
+const VIDEO="https://www.youtube.com/watch?v=DAqGgQyUP54";
+const DOMAINS={1:"Domain 1 · Security Principles",2:"Domain 2 · Business Continuity, Disaster Recovery & Incident Response",3:"Domain 3 · Access Controls Concepts",4:"Domain 4 · Network Security",5:"Domain 5 · Security Operations"};
+/* [domain, timestampSeconds, title, [key points], mustMemorize, trap] */
+const CHAPTERS=[
+[1,0,"How to Pass the CC Exam",["The CC tests concepts, not deep engineering — definitions and best-first-step thinking win marks.","Five domains; security principles carry the most weight, so master Domain 1 vocabulary first.","In scenario questions, pick the answer a security professional would do first, not the most technical one."],"Think like a practitioner: protect people, then assets, then follow process.","Trap: choosing the fanciest tool when the question wants a basic control or policy step."],
+[1,323,"CIA Triad",["Confidentiality = only authorised people see data (encryption, access control).","Integrity = data stays accurate and unaltered (hashing, checksums, version control).","Availability = systems and data are reachable when needed (redundancy, backups, DDoS defence)."],"CIA: Confidentiality, Integrity, Availability — map every scenario to one leg.","Trap: hashing protects integrity, not confidentiality. Encryption protects confidentiality."],
+[1,646,"Risk Management",["Risk = threat × vulnerability × impact. No vulnerability, no real risk.","Treat risk four ways: mitigate, transfer (insurance), accept, avoid.","Risk register records risks, owners, likelihood, impact and treatment.","Qualitative = high/medium/low labels. Quantitative = money numbers (SLE, ALE)."],"Mitigate, Transfer, Accept, Avoid — the four risk responses.","Trap: buying insurance transfers financial impact; it does not reduce the chance of the event."],
+[1,982,"Security Controls",["Categories: administrative (policies, training), technical/logical (firewalls, MFA), physical (locks, guards).","Types by function: preventive, detective, corrective, deterrent, compensating, directive.","Defence in depth = layers, so one failed control does not expose everything."],"Category = what kind of control; Type = what it does. Know both axes.","Trap: a camera is detective (and deterrent), not preventive — it records, it does not stop entry."],
+[1,1334,"ISC2 Code of Ethics",["Four canons, in priority order: protect society and infrastructure; act honourably and lawfully; provide diligent service; advance the profession.","Public safety beats employer instructions when they conflict.","Never use your skills or access for personal gain or unauthorised snooping."],"Canon 1: protect society, the common good, and infrastructure.","Trap: if a boss orders something unethical or illegal, the Code says refuse/escalate — loyalty to employer is not canon one."],
+[1,1690,"Governance Documents",["Policy = management's mandatory intent (what and why).","Standard = mandatory specific requirements (exact settings/versions).","Procedure = step-by-step how-to. Guideline = recommended, optional advice.","Laws and regulations sit above internal documents; contracts can impose requirements too."],"Policy → Standard → Procedure → Guideline, strongest to weakest.","Trap: a guideline is never mandatory. If the stem says 'must', it is not a guideline."],
+[2,2089,"Incident Response",["Phases: preparation, detection & analysis, containment, eradication, recovery, lessons learned.","Contain first to stop spread, then remove the cause, then restore carefully.","Document everything; preserve evidence before wiping systems.","Communicate through agreed channels; do not tip off an attacker still inside."],"Prepare → Detect → Contain → Eradicate → Recover → Lessons Learned.","Trap: reformatting an infected machine immediately destroys evidence and skips containment analysis."],
+[2,2512,"Business Continuity vs Disaster Recovery",["BC keeps essential business functions running during disruption (people, process, workarounds).","DR restores IT systems and data after a disaster (backups, alternate sites).","BIA (business impact analysis) identifies critical functions and tolerable downtime.","RTO = how fast systems must return. RPO = how much data loss is acceptable."],"BC = business keeps working. DR = IT comes back. RTO time, RPO data.","Trap: a hot site is ready almost immediately; a cold site is just space and power."],
+[3,2875,"Access Control Basics",["Identification = claiming who you are (username). Authentication = proving it (password, token, biometric).","Authorisation = what you are allowed to do after login. Accounting/auditing = recording what you did.","Least privilege: minimum access needed. Separation of duties: split critical tasks between people.","Need-to-know limits data to those who require it for their job."],"AAA: Authentication, Authorisation, Accounting — in that order.","Trap: a username alone is identification, not authentication."],
+[3,3270,"Physical Access Controls",["Layered barriers: fences, lighting, guards, mantraps, badge readers, biometrics.","CPTED: design spaces so crime is harder and more visible (natural surveillance).","Tailgating/piggybacking = following an authorised person through a door — mantraps and training stop it.","Environmental controls: fire suppression, UPS, HVAC, raised floors."],"Mantrap stops tailgating; badge + PIN = something you have + know.","Trap: water sprinklers damage electronics; data centres prefer clean-agent gas suppression."],
+[3,3668,"DAC vs MAC vs RBAC",["DAC: data owner decides who gets access (flexible, common in file shares).","MAC: system enforces labels/clearances; users cannot override (military, high security).","RBAC: access by job role; easy to administer at scale.","ABAC: decisions from attributes (user, device, location, time) — most granular."],"DAC owner decides · MAC labels decide · RBAC role decides · ABAC attributes decide.","Trap: 'role-based' in the stem means RBAC even if groups are mentioned; labels/clearance always mean MAC."],
+[4,4059,"Networking Basics",["OSI model, top to bottom: Application, Presentation, Session, Transport, Network, Data Link, Physical.","TCP = reliable, connection-oriented. UDP = fast, no delivery guarantee.","IP addresses route between networks; MAC addresses deliver within a local segment.","Switches forward by MAC; routers forward by IP; firewalls filter by rules."],"Please Do Not Throw Sausage Pizza Away (Physical → Application).","Trap: DNS and DHCP mostly use UDP; web and email use TCP."],
+[4,4478,"Ports and Protocols",["Memorise the classic ports: 21 FTP, 22 SSH, 23 Telnet, 25 SMTP, 53 DNS, 80 HTTP, 110 POP3, 143 IMAP, 443 HTTPS, 3389 RDP.","Secure versions: HTTPS 443, SSH/SFTP 22, LDAPS 636, IMAPS 993, POP3S 995.","Telnet and FTP send credentials in clear text — replace with SSH/SFTP."],"22 SSH · 53 DNS · 80 HTTP · 443 HTTPS · 3389 RDP.","Trap: SNMP is UDP 161/162; RDP is 3389, not 3398."],
+[4,4825,"Network Threats",["Malware family: virus (needs host), worm (self-spreads), trojan (disguised), ransomware (encrypts for payment), spyware, rootkit.","Phishing tricks people; spear phishing targets a person; whaling targets executives.","DoS/DDoS floods availability. Man-in-the-middle intercepts traffic. Spoofing fakes identity.","Zero-day = vulnerability with no patch yet. APT = persistent, well-resourced attacker."],"Worm spreads alone; virus needs a host file or user action.","Trap: ransomware response = isolate, do not pay by default, restore from clean backups."],
+[4,5243,"Network Defences",["Firewall filters traffic; IDS detects and alerts; IPS detects and blocks inline.","Segmentation/VLANs limit blast radius. VPN encrypts traffic over untrusted networks.","DMZ hosts public-facing servers between two firewalls.","Proxy filters and logs web traffic; NAC checks device health before joining the network."],"IDS watches and warns. IPS sits inline and stops.","Trap: a firewall does not stop malware inside allowed traffic — that needs endpoint/IPS controls."],
+[5,5642,"Data Security & Cryptography",["Symmetric encryption: one shared key, fast (AES). Asymmetric: public/private key pair (RSA, ECC), slower, solves key exchange.","Hashing is one-way, for integrity (SHA-256). Salting defeats rainbow tables for passwords.","Digital signature = hash encrypted with sender's private key: proves origin and integrity.","PKI: certificate authorities issue certificates binding identity to a public key. TLS uses certificates + symmetric session keys.","Data states: at rest, in transit, in use — protect each differently."],"Encrypt with recipient's public key; sign with your private key.","Trap: hashing is not encryption — there is no key and no decryption."],
+[5,6066,"System Hardening",["Remove/disable unused services, ports, accounts and default passwords.","Patch promptly; test first where possible. Apply secure configuration baselines.","Endpoint protection, host firewall, disk encryption, least-privilege accounts.","Change management: test, approve, document, back out plan."],"Harden = shrink attack surface: patch, disable, least privilege.","Trap: default credentials left unchanged is a favourite exam vulnerability."],
+[5,6464,"Security Policies and Training",["Acceptable use, password, data classification and incident reporting policies set expectations.","Awareness training targets phishing and social engineering — people are a control layer.","Data classification labels sensitivity (public, internal, confidential) and drives handling rules.","Privacy: collect minimum personal data, protect it, respect consent and law."],"Train people, classify data, write it down in policy.","Trap: training is an administrative/directive control, not a technical one."],
+[1,6843,"Domain 1 Review",["Re-run CIA, risk responses, control categories/types, ethics canons, governance documents.","If unsure, ask: is this about confidentiality, integrity or availability? Which control type?","Ethics questions: society first, then law, then service, then profession."],"Domain 1 = vocabulary precision. Define before you decide.","Trap: two answers sound right — the one matching the exact definition wins."],
+[5,7491,"Domains 1–3 Review",["Connect the chain: policy (D1) → incident/BC plans (D2) → who may access what (D3).","Access answers usually favour least privilege and separation of duties.","IR answers favour contain before eradicate; BC answers favour critical functions first."],"First-step thinking: contain, protect people, least privilege.","Trap: do not jump to recovery before eradication, or the incident returns."],
+[4,8338,"Domain 4 Review",["Ports, OSI layers, TCP vs UDP, IDS vs IPS, DMZ, VPN, segmentation.","Map each threat to its defence: phishing→training/MFA, DDoS→capacity/filtering, MITM→TLS/VPN.","Public servers live in the DMZ, never straight on the internal LAN."],"Know your ports cold — free marks.","Trap: VLANs segment traffic but are not a complete security boundary alone."],
+[5,9152,"Exam Traps",["Watch absolutes: always, never, only — often wrong in security.","'Best' and 'first' change everything; re-read the stem's last line.","Longest answer is not automatically correct; the definition-matching one is.","If two options differ by one word (detect vs prevent), that word is the question."],"Slow down on first/best/most. Eliminate two, then choose.","Trap: answering the question you expected instead of the one written."],
+[5,9801,"Practice Exam",["Simulate real conditions: timed, no notes, flag hard questions and return.","Review every miss by domain; re-watch only the weak chapter.","Target consistent 80%+ before exam day; sleep beats last-night cramming."],"Mock, review misses, fix one domain at a time.","Trap: memorising answers without understanding why the others are wrong."]];
+/* [domain, front, back] */
+const CARDS=[
+[1,"What are the three legs of the CIA triad?","Confidentiality (only authorised access), Integrity (accurate, unaltered), Availability (reachable when needed)."],
+[1,"Which CIA leg does encryption mainly protect?","Confidentiality."],
+[1,"Which CIA leg does hashing mainly protect?","Integrity — it detects change."],
+[1,"Which CIA leg does redundancy/backups mainly protect?","Availability."],
+[1,"Define: threat","A potential cause of harm (attacker, flood, malware)."],
+[1,"Define: vulnerability","A weakness that a threat can exploit (unpatched software, weak password)."],
+[1,"Define: risk","Likelihood a threat exploits a vulnerability × impact of the harm."],
+[1,"Four risk responses?","Mitigate, transfer, accept, avoid."],
+[1,"Buying cyber insurance is which risk response?","Transfer — financial impact shifts, likelihood does not."],
+[1,"Three control categories?","Administrative, technical/logical, physical."],
+[1,"Give one preventive, detective and corrective control.","Preventive: firewall/MFA. Detective: IDS/logs/camera. Corrective: restore backup, patch after incident."],
+[1,"What is a compensating control?","An alternative control used when the primary control is not feasible, giving similar protection."],
+[1,"ISC2 Code of Ethics canon 1?","Protect society, the common good, necessary public trust and confidence, and the infrastructure."],
+[1,"Policy vs standard vs procedure vs guideline?","Policy: mandatory intent. Standard: mandatory specifics. Procedure: step-by-step how. Guideline: optional recommendation."],
+[1,"What is defence in depth?","Layered controls so failure of one layer does not expose the asset."],
+[1,"Qualitative vs quantitative risk analysis?","Qualitative uses labels (high/medium/low). Quantitative uses money values."],
+[1,"What is residual risk?","Risk remaining after controls are applied."],
+[1,"Due care vs due diligence?","Due diligence = researching/understanding risks. Due care = acting prudently on that knowledge."],
+[2,"Incident response phases in order?","Preparation, detection & analysis, containment, eradication, recovery, lessons learned."],
+[2,"First move when malware is spreading?","Contain — isolate affected systems to stop spread, before eradication."],
+[2,"Why not wipe an infected machine immediately?","Destroys evidence and skips analysis of scope and root cause."],
+[2,"BC vs DR in one line?","BC keeps business functions running during disruption; DR restores IT systems/data after disaster."],
+[2,"What is a BIA?","Business impact analysis — identifies critical functions, dependencies and tolerable downtime."],
+[2,"RTO vs RPO?","RTO: maximum time to restore service. RPO: maximum acceptable data loss measured in time."],
+[2,"Hot site vs warm site vs cold site?","Hot: fully ready, near-instant. Warm: partially equipped. Cold: space/power only, slowest."],
+[2,"What is MTD / maximum tolerable downtime?","Longest a function can be down before harm becomes unacceptable; RTO must be shorter."],
+[2,"Purpose of lessons learned phase?","Review what happened and improve plans, controls and training."],
+[2,"What is a tabletop exercise?","Discussion-based walkthrough of a scenario to test plans and roles without live systems."],
+[2,"Backup rule 3-2-1?","3 copies, 2 different media, 1 offsite/offline."],
+[2,"Full vs incremental backup?","Full copies everything. Incremental copies changes since last backup (any type); restore needs full + all incrementals."],
+[2,"Differential backup restore needs?","Last full + latest differential only."],
+[2,"What is an incident vs an event?","Event: any observable occurrence. Incident: event that harms or threatens CIA of assets."],
+[2,"Who declares a disaster / activates DR?","Authorised management per the plan — not individual technicians improvising."],
+[2,"Why test backups?","Untested backups often fail; restore tests prove recoverability."],
+[2,"Containment vs eradication?","Containment stops spread/damage now. Eradication removes the root cause (malware, accounts, holes)."],
+[2,"Recovery phase caution?","Restore from clean sources, monitor closely, return to production gradually."],
+[3,"Identification vs authentication vs authorisation?","Identification: claim identity. Authentication: prove it. Authorisation: permitted actions after login."],
+[3,"AAA stands for?","Authentication, Authorisation, Accounting (auditing/logging)."],
+[3,"Three authentication factor types?","Something you know (password), have (token/phone), are (biometric). Location/behaviour sometimes added."],
+[3,"MFA means?","Two or more different factor types — password + PIN is not MFA (both 'know')."],
+[3,"Least privilege principle?","Give only the minimum access needed to do the job, for the minimum time."],
+[3,"Separation of duties example?","Person who requests payment cannot approve it; splits fraud opportunity."],
+[3,"DAC in one line?","Discretionary: the data owner decides who gets access."],
+[3,"MAC in one line?","Mandatory: system enforces security labels/clearances; users cannot override."],
+[3,"RBAC in one line?","Role-based: access granted by job role, administered centrally."],
+[3,"ABAC in one line?","Attribute-based: decisions use user/device/location/time attributes and policy rules."],
+[3,"What stops tailgating physically?","Mantrap/airlock, turnstiles, guards, training and challenge culture."],
+[3,"Biometric FAR vs FRR?","FAR: false acceptance (impostor let in). FRR: false rejection (legit user denied). Lower FAR = more secure."],
+[3,"What is SSO?","Single sign-on: one authentication grants access to multiple systems."],
+[3,"Federation / SAML / OAuth basics?","Federation trusts identity across organisations. SAML carries authentication assertions. OAuth delegates authorisation (access tokens)."],
+[3,"Need-to-know vs least privilege?","Need-to-know limits which data; least privilege limits which actions/permissions."],
+[3,"Default deny / implicit deny?","If not explicitly allowed, access is denied — the safe default."],
+[3,"Account lockout defends against?","Online password guessing/brute force."],
+[3,"Job rotation and mandatory vacation purpose?","Detect fraud/errors and ensure coverage; another person sees the work."],
+[4,"OSI layers top to bottom?","Application, Presentation, Session, Transport, Network, Data Link, Physical."],
+[4,"TCP vs UDP?","TCP reliable, ordered, connection-oriented. UDP fast, connectionless, no guarantee."],
+[4,"Switch vs router?","Switch forwards frames by MAC within a LAN. Router forwards packets by IP between networks."],
+[4,"Ports: SSH, Telnet, FTP?","SSH 22, Telnet 23, FTP 21 (control) / 20 (data)."],
+[4,"Ports: SMTP, POP3, IMAP + secure?","SMTP 25, POP3 110, IMAP 143; secure POP3S 995, IMAPS 993, SMTPS 465/587 submission."],
+[4,"Ports: DNS, DHCP, SNMP?","DNS 53 (UDP/TCP), DHCP UDP 67/68, SNMP UDP 161/162."],
+[4,"Ports: HTTP, HTTPS, RDP, LDAP/LDAPS?","80, 443, 3389, 389/636."],
+[4,"IDS vs IPS?","IDS detects and alerts (passive). IPS is inline and can block."],
+[4,"What is a DMZ?","Buffer network hosting public-facing servers between external and internal firewalls."],
+[4,"VPN purpose?","Encrypted tunnel over untrusted network for confidentiality/integrity of traffic."],
+[4,"VLAN purpose and limit?","Logically segments broadcast domains; alone it is not a strong security boundary."],
+[4,"Phishing vs spear phishing vs whaling?","Phishing: mass lure. Spear: targeted individual. Whaling: executives."],
+[4,"Virus vs worm vs trojan?","Virus needs host/user action. Worm self-propagates. Trojan disguises as legitimate software."],
+[4,"DDoS attacks which CIA leg?","Availability."],
+[4,"Man-in-the-middle defence?","TLS/HTTPS, VPN, certificate validation, MFA."],
+[4,"What is NAC?","Network access control — checks identity/device health before allowing network join."],
+[4,"Proxy server benefit?","Filters, logs and caches web traffic; hides internal clients."],
+[4,"Zero-day vulnerability?","Flaw unknown/unpatched by vendor; no fix available yet."],
+[5,"Symmetric vs asymmetric encryption?","Symmetric: one shared key, fast (AES). Asymmetric: public/private pair (RSA/ECC), key exchange/signatures."],
+[5,"Encrypt a message to someone: which key?","Recipient's public key; only their private key decrypts."],
+[5,"Digital signature: which key signs, which verifies?","Sign with sender's private key; verify with sender's public key."],
+[5,"Hashing vs encryption?","Hashing one-way, no key, integrity. Encryption reversible with key, confidentiality."],
+[5,"Why salt password hashes?","Unique salt per password defeats rainbow tables and identical-hash matching."],
+[5,"What does a CA do in PKI?","Certificate authority verifies identity and issues certificates binding identity to public key."],
+[5,"TLS gives what?","Encrypted, authenticated channel (confidentiality, integrity, server identity via certificate)."],
+[5,"Data at rest / in transit / in use examples?","At rest: disk/database. In transit: network traffic. In use: memory/processing."],
+[5,"System hardening first steps?","Patch, remove/disable unused services and accounts, change defaults, least privilege, host firewall/AV."],
+[5,"Patch management order?","Identify, test, approve/schedule, deploy, verify, document."],
+[5,"Change management purpose?","Controlled, tested, approved, documented changes with rollback plan."],
+[5,"Data classification purpose?","Label sensitivity so handling, access and protection match value."],
+[5,"Acceptable use policy covers?","What users may/may not do with company systems and data; consequences."],
+[5,"Security awareness training mainly fights?","Social engineering and phishing; human error."],
+[5,"Log monitoring / SIEM purpose?","Collect and correlate logs to detect incidents and support investigations."],
+[5,"Vulnerability scanning vs penetration testing?","Scanning finds known weaknesses automatically. Pen test actively exploits to prove impact."],
+[5,"Least functionality principle?","Systems provide only essential functions; disable the rest."],
+[5,"Privacy: data minimisation?","Collect only personal data needed for the stated purpose; keep it no longer than needed."]];
+/* [domain, question, [options], correctIndex, explanation] */
+const QUIZ=[
+[1,"A hospital encrypts patient records so only treating staff can read them. Which CIA leg is mainly protected?",["Availability","Confidentiality","Integrity","Non-repudiation"],1,"Encryption limits who can read data = confidentiality. Integrity is about unaltered accuracy; availability is reachability."],
+[1,"A file hash changes after transfer. What does that tell you?",["Confidentiality failed","The file was encrypted","Integrity may be compromised","Availability improved"],2,"Hashes detect alteration, so a mismatch signals an integrity problem, not a secrecy or uptime one."],
+[1,"Which is a vulnerability?",["A hacker group","An unpatched web server","A flood","Stolen data"],1,"A vulnerability is a weakness. Hacker/flood are threats; stolen data is impact."],
+[1,"Buying insurance against ransomware losses is which risk response?",["Mitigate","Avoid","Accept","Transfer"],3,"Insurance transfers financial impact. It does not reduce likelihood (mitigate) or remove the activity (avoid)."],
+[1,"A security camera that only records is mainly which control type?",["Preventive","Detective","Corrective","Compensating"],1,"Recording detects/records events. It may deter, but it does not prevent or correct."],
+[1,"Which document gives optional, recommended guidance?",["Policy","Standard","Procedure","Guideline"],3,"Guidelines are recommendations. Policies and standards are mandatory; procedures are step-by-step."],
+[1,"Under the ISC2 Code of Ethics, what comes first?",["Loyalty to employer","Protecting society and infrastructure","Advancing the profession","Diligent service to clients"],1,"Canon 1 is protecting society/common good/infrastructure, ahead of employer or client interests."],
+[1,"MFA and a firewall are which control category?",["Administrative","Physical","Technical/logical","Deterrent"],2,"Implemented in systems/software = technical. Administrative is policy/training; physical is locks/guards."],
+[1,"Residual risk is best defined as:",["Risk before controls","Risk remaining after controls","Risk transferred to insurer","Total possible loss"],1,"Residual = what remains after treatment. Before controls is inherent risk."],
+[1,"Defence in depth means:",["One very strong firewall","Layered controls so one failure is not fatal","Hiding the network","Only physical security"],1,"Layers: if one control fails, others still protect. A single strong control is the opposite idea."],
+[1,"A manager formally decides a low risk is not worth fixing. That is:",["Avoidance","Acceptance","Transfer","Mitigation"],1,"Knowingly living with risk = acceptance, ideally documented and owned."],
+[1,"Which pairing is correct?",["Hashing → confidentiality","Encryption → confidentiality","Backups → integrity only","Locks → availability"],1,"Encryption protects confidentiality. Hashing is integrity; backups mainly availability."],
+[1,"Due diligence vs due care:",["Same thing","Diligence = research risks; care = act prudently","Care = research; diligence = act","Both are legal penalties"],1,"First understand (diligence), then act responsibly on that knowledge (care)."],
+[2,"Malware is spreading across workstations. First response step?",["Reformat everything","Contain/isolate affected systems","Restore from backup","Write lessons learned"],1,"Containment stops spread first. Wiping destroys evidence; recovery comes after eradication."],
+[2,"Correct incident response order?",["Detect, prepare, recover, contain","Prepare, detect, contain, eradicate, recover, lessons learned","Contain, prepare, detect, recover","Recover, eradicate, detect, prepare"],1,"Preparation first, lessons learned last; contain before eradicate before recover."],
+[2,"BC differs from DR because BC focuses on:",["Restoring servers","Keeping critical business functions running","Backing up data","Replacing hardware"],1,"BC = business continuity of functions/people/process. DR = IT restoration."],
+[2,"RPO of 4 hours means:",["Restore within 4 hours","At most 4 hours of data may be lost","Backups take 4 hours","Downtime costs 4 hours"],1,"RPO measures acceptable data loss in time. Restore speed is RTO."],
+[2,"Which alternate site is ready fastest?",["Cold site","Warm site","Hot site","Reciprocal agreement only"],2,"Hot sites are fully equipped and synchronised; cold sites are just space/power."],
+[2,"A BIA primarily identifies:",["Attackers","Critical functions and tolerable downtime","Password rules","Network ports"],1,"Business impact analysis ranks functions and downtime tolerance to drive BC/DR priorities."],
+[2,"3-2-1 backup rule means:",["3 backups, 2 hours, 1 admin","3 copies, 2 media types, 1 offsite/offline","3 servers, 2 sites, 1 tape","Backup at 3, 2 and 1 o'clock"],1,"Three copies on two media with one offsite/offline protects against ransomware and site loss."],
+[2,"Incremental backup restore requires:",["Only the last incremental","Full backup plus every incremental since","Full plus latest differential","No full backup"],1,"Incrementals chain: full + each incremental in order. Differential needs full + latest differential."],
+[2,"Tabletop exercises are used to:",["Patch servers","Walk through scenarios and test plans/roles","Replace backups","Scan vulnerabilities"],1,"Discussion-based rehearsal finds plan gaps cheaply before a real incident."],
+[2,"Eradication phase means:",["Isolating systems","Removing root cause and malicious artefacts","Restoring service","Notifying media"],1,"Eradication removes malware/accounts/holes. Isolation is containment; restore is recovery."],
+[2,"Why preserve evidence during an incident?",["To slow recovery","For investigation, legal and lessons learned","To punish users","Evidence is never needed"],1,"Logs/images support root-cause, legal action and improvement."],
+[2,"Maximum tolerable downtime must be:",["Shorter than RTO","Longer than RTO","Equal to RPO","Unrelated to planning"],1,"You must restore (RTO) before downtime becomes intolerable (MTD)."],
+[2,"Best protection against ransomware destroying backups?",["Backups on same share","Offline/offsite immutable backup copy","Faster network","Longer passwords only"],1,"An offline/offsite copy cannot be encrypted by ransomware on the live network."],
+[3,"Typing a username is:",["Authentication","Authorisation","Identification","Accounting"],2,"Username claims identity. Password/biometric proves it (authentication)."],
+[3,"Password + fingerprint is MFA because:",["Two passwords","Different factor types: know + are","Fingerprint is secret","It is faster"],1,"MFA needs different categories. Password + PIN would both be 'know'."],
+[3,"Least privilege means users get:",["Admin rights just in case","Minimum access needed for their job","Access to all department data","No access at all"],1,"Minimum necessary access limits damage from error or compromise."],
+[3,"In DAC, who decides access to a file?",["Security labels","The data owner","Job role only","The firewall"],1,"Discretionary = owner discretion. Labels = MAC; role = RBAC."],
+[3,"Military clearance labels enforced by the system = which model?",["DAC","RBAC","MAC","ABAC"],2,"Mandatory access control enforces labels/clearances users cannot override."],
+[3,"Access granted by job title (nurse, cashier, admin) is:",["RBAC","MAC","DAC","Need-to-know"],0,"Role-based access control assigns permissions to roles, users inherit via role."],
+[3,"A mantrap primarily prevents:",["Phishing","Tailgating","DDoS","SQL injection"],1,"Two-door interlock admits one authenticated person at a time."],
+[3,"Separation of duties prevents:",["Slow logins","One person completing a fraudulent transaction alone","Backups failing","Network congestion"],1,"Splitting request/approve/pay means fraud needs collusion."],
+[3,"False acceptance rate (FAR) measures:",["Legit users rejected","Impostors accepted","Login speed","Password strength"],1,"FAR = impostor let in (security failure). FRR = legit user rejected (usability)."],
+[3,"OAuth is mainly for:",["Authentication assertions","Delegated authorisation/access tokens","Encryption","Physical access"],1,"OAuth grants delegated access. SAML is the authentication/federation assertion protocol."],
+[3,"Implicit deny means:",["Everything allowed unless blocked","Not explicitly allowed = denied","Users deny access","Admins bypass rules"],1,"Default-deny is the safe baseline for firewalls and permissions."],
+[3,"Account lockout after failed logins defends against:",["Tailgating","Online brute-force guessing","Ransomware","Eavesdropping"],1,"Lockout/throttling slows password guessing."],
+[3,"ABAC decision example:",["Owner shares a folder","Access allowed only from office device, business hours, finance role","Clearance label check","Role = manager"],1,"Multiple attributes (device, time, role) combined = attribute-based."],
+[4,"Which OSI layer handles IP routing?",["Data Link","Transport","Network","Session"],2,"Network layer (3) = IP/routing. Data Link (2) = MAC/switching; Transport (4) = TCP/UDP."],
+[4,"TCP is preferred over UDP when you need:",["Lowest latency video","Reliable, ordered delivery","Broadcast","No connection"],1,"TCP guarantees delivery/order. UDP suits speed-tolerant traffic like DNS/voice."],
+[4,"Secure replacement for Telnet (23) and FTP (21)?",["HTTP 80","SSH/SFTP 22","SMTP 25","RDP 3389"],1,"SSH encrypts remote shell and file transfer on port 22."],
+[4,"HTTPS, DNS and RDP ports are:",["443, 53, 3389","80, 53, 3389","443, 25, 389","8443, 53, 22"],0,"443 HTTPS, 53 DNS, 3389 RDP — classic exam trio."],
+[4,"An IPS differs from an IDS because IPS:",["Only logs","Sits inline and can block traffic","Is physical","Replaces antivirus"],1,"IDS alerts; IPS prevents inline."],
+[4,"Public web servers should sit in:",["Internal LAN","DMZ","Domain controller","Backup network"],1,"DMZ buffers public services away from internal systems."],
+[4,"A worm differs from a virus because a worm:",["Needs a host file","Self-propagates across networks","Is always harmless","Only affects phones"],1,"Worms spread by themselves; viruses need host/user action."],
+[4,"Whaling targets:",["All staff","Executives","Customers","IT helpdesk only"],1,"Whaling = spear phishing aimed at senior executives ('big fish')."],
+[4,"DDoS primarily attacks:",["Confidentiality","Integrity","Availability","Authentication"],2,"Flooding makes services unavailable."],
+[4,"Best defence against man-in-the-middle on Wi-Fi?",["Stronger SSID name","TLS/VPN with certificate validation","MAC filtering only","Hiding SSID"],1,"Encryption + identity validation stops interception; SSID tricks do not."],
+[4,"NAC checks what before network access?",["User's favourite colour","Identity and device health/posture","Printer toner","DNS cache"],1,"Network access control verifies who/what is connecting and compliance."],
+[4,"SNMP uses which ports?",["TCP 80/443","UDP 161/162","TCP 22","UDP 53"],1,"SNMP management UDP 161, traps 162."],
+[4,"VLANs help security mainly by:",["Encrypting traffic","Segmenting broadcast domains / limiting spread","Replacing firewalls","Authenticating users"],1,"Segmentation limits lateral movement, but VLAN alone is not a full boundary."],
+[5,"AES is which type of encryption?",["Asymmetric","Symmetric","Hashing","Encoding"],1,"AES uses one shared key = symmetric, fast for bulk data."],
+[5,"To send a secret to Alice, encrypt with:",["Your private key","Alice's public key","Alice's private key","A hash"],1,"Only Alice's private key can decrypt what her public key encrypted."],
+[5,"A digital signature is created with:",["Recipient's public key","Sender's private key","Shared password","CA's private key"],1,"Sign with sender private, verify with sender public: authenticity + integrity."],
+[5,"Hashing passwords with unique salts defeats:",["Phishing","Rainbow tables","DDoS","Tailgating"],1,"Salts make precomputed rainbow tables useless and identical passwords hash differently."],
+[5,"A certificate authority's job is to:",["Encrypt all traffic","Bind identity to a public key via certificates","Store passwords","Block malware"],1,"CAs verify identity and issue certificates for PKI/TLS trust."],
+[5,"First hardening step on a new server?",["Install games","Change default credentials and disable unused services","Open all ports","Disable logging"],1,"Defaults and unused services are easy attack surface — remove them first."],
+[5,"Vulnerability scan vs penetration test:",["Identical","Scan finds known flaws; pen test exploits to prove impact","Pen test is automated only","Scan proves business impact"],1,"Scanning is broad/automated; pen testing is targeted exploitation."],
+[5,"Data classification helps decide:",["Office layout","Protection level and handling rules per sensitivity","Hiring","Marketing"],1,"Labels drive access, encryption, retention and sharing rules."],
+[5,"Security awareness training is which control category?",["Technical","Physical","Administrative","Corrective only"],2,"Policies/training/people processes = administrative controls."],
+[5,"SIEM is used to:",["Encrypt disks","Collect/correlate logs for detection and investigation","Assign IP addresses","Manage passwords"],1,"Security information and event management centralises log analysis."],
+[5,"Change management requires:",["No documentation","Testing, approval, documentation, rollback plan","Friday-night deploys","Admin-only knowledge"],1,"Controlled change reduces outages and security surprises."],
+[5,"Data minimisation means:",["Collect everything just in case","Collect only personal data needed for the purpose","Delete backups","Share data widely"],1,"Privacy principle: minimum necessary data, kept no longer than needed."],
+[5,"TLS primarily provides:",["Availability","Confidentiality, integrity and server authentication in transit","Backup","Physical security"],1,"TLS encrypts traffic and authenticates the server via certificate."]];
+const TABLES=[
+["Ports & Protocols (memorise cold)",["Port","Service","Notes"],[
+["21/20","FTP","Clear text — use SFTP (22) instead"],["22","SSH / SFTP / SCP","Secure remote shell & files"],["23","Telnet","Clear text — replace with SSH"],["25","SMTP","Mail sending/relay"],["53","DNS","UDP queries, TCP large responses/zone transfer"],["67/68","DHCP","UDP, assigns IP addresses"],["80","HTTP","Clear-text web"],["110 / 995","POP3 / POP3S","Mail download"],["143 / 993","IMAP / IMAPS","Mail sync"],["161/162","SNMP","UDP network management / traps"],["389 / 636","LDAP / LDAPS","Directory services"],["443","HTTPS","TLS web"],["445","SMB","Windows file sharing"],["3389","RDP","Remote Desktop"]]],
+["Access Control Models",["Model","Who/what decides","Typical use"],[
+["DAC","Data owner","File shares, flexible"],["MAC","System labels & clearances","Military / high security"],["RBAC","Job role","Companies, scalable"],["ABAC","Attributes (user, device, time, location)","Granular, modern cloud"]]],
+["BC vs DR",["","Business Continuity","Disaster Recovery"],[
+["Goal","Critical business functions keep running","IT systems/data restored"],["Focus","People, process, workarounds","Backups, alternate sites, rebuild"],["Key measures","MTD, critical functions (BIA)","RTO (time), RPO (data loss)"],["Example","Staff work from home with manual process","Fail over to hot site, restore database"]]],
+["Incident Response Phases",["#","Phase","Do this"],[
+["1","Preparation","Plans, tools, team, training"],["2","Detection & Analysis","Confirm incident, scope, severity"],["3","Containment","Isolate to stop spread"],["4","Eradication","Remove root cause"],["5","Recovery","Restore clean, monitor"],["6","Lessons Learned","Review and improve"]]],
+["Control Categories × Types",["Axis","Options","Examples"],[
+["Category","Administrative","Policy, training, background checks"],["Category","Technical/logical","Firewall, MFA, encryption, IDS"],["Category","Physical","Locks, guards, mantraps, CCTV"],["Type","Preventive","Firewall, MFA, locks"],["Type","Detective","IDS, logs, camera, audits"],["Type","Corrective","Restore backup, patch, rebuild"],["Type","Deterrent","Warning signs, visible guards"],["Type","Compensating","Alternative when primary control infeasible"],["Type","Directive","Policy, training, procedures"]]],
+["Confusable Pairs",["Pair","Difference that matters"],[
+["Authentication vs Authorisation","Prove who you are vs what you may do"],["Hashing vs Encryption","One-way integrity check vs reversible secrecy with key"],["IDS vs IPS","Detect & alert vs inline block"],["Vulnerability vs Threat vs Risk","Weakness vs potential harm source vs likelihood × impact"],["Policy vs Standard vs Procedure vs Guideline","Mandatory intent vs mandatory specifics vs steps vs optional advice"],["BC vs DR","Business functions continue vs IT restored"],["RTO vs RPO","Restore time vs data-loss window"],["Virus vs Worm","Needs host/user vs self-spreading"],["Symmetric vs Asymmetric","One shared key, fast vs key pair, exchange/sign"],["Identification vs Authentication","Claim identity vs prove it"],["Due diligence vs Due care","Research risks vs act prudently"],["FAR vs FRR","Impostor accepted vs legit user rejected"]]],
+["CIA + AAA",["Concept","Meaning","Example controls"],[
+["Confidentiality","Only authorised see data","Encryption, access control"],["Integrity","Data accurate & unaltered","Hashing, signatures, versioning"],["Availability","Reachable when needed","Redundancy, backups, DDoS defence"],["Authentication","Prove identity","Password + MFA, biometrics"],["Authorisation","Permitted actions","RBAC, ACLs, least privilege"],["Accounting","Record activity","Logs, auditing, SIEM"]]]];
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const KEY="ccStudyV1"; let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.done=S.done||{};S.cards=S.cards||{};S.theme=S.theme||"dark";S.best=S.best||null;S.last=S.last||null;
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+document.documentElement.dataset.theme=S.theme;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tsFmt=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":":"")+String(m).padStart(h?2:1,"0")+":"+String(x).padStart(2,"0")};
+function show(view){$$("section.view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+$$("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===view?"true":"false"));window.scrollTo({top:0});}
+$$("nav button").forEach(b=>b.onclick=()=>show(b.dataset.view));
+$$("[data-goto]").forEach(b=>b.onclick=()=>show(b.dataset.goto));
+$("#themeBtn").onclick=()=>{S.theme=S.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=S.theme;save()};
+$("#resetBtn").onclick=()=>{if(confirm("Reset all progress, card schedules and quiz scores on this device?")){localStorage.removeItem(KEY);location.reload()}};
+/* countdown */
+function tick(){const t=new Date("2026-12-31T11:00:00+08:00")-new Date();
+$("#countdown").textContent=t<=0?"Exam day — good luck!":Math.floor(t/864e5)+"d "+Math.floor(t/36e5)%24+"h "+Math.floor(t/6e4)%60+"m";}
+tick();setInterval(tick,30000);
+/* lessons */
+function renderLessons(){let html="",lastD=0;
+CHAPTERS.forEach((c,i)=>{if(c[0]!==lastD){html+="<h3>"+DOMAINS[c[0]]+"</h3>";lastD=c[0]}
+html+='<article class="card lesson'+(S.done[i]?" done":"")+'" id="lesson-'+i+'"><div class="row"><strong>'+esc(c[2])+'</strong><span class="chip">'+tsFmt(c[1])+'</span><span class="spacer"></span>'+
+'<a href="'+VIDEO+"&t="+c[1]+'s" target="_blank" rel="noopener">▶ Watch '+tsFmt(c[1])+'</a></div><ul>'+
+c[3].map(p=>"<li>"+esc(p)+"</li>").join("")+'</ul><p class="memorize"><strong>Must memorize:</strong> '+esc(c[4])+'</p><p class="trap">'+esc(c[5])+'</p>'+
+'<label><input type="checkbox" data-lesson="'+i+'" '+(S.done[i]?"checked":"")+'> Mark lesson complete</label></article>';});
+$("#lessons").innerHTML=html;
+$$("[data-lesson]").forEach(cb=>cb.onchange=()=>{S.done[cb.dataset.lesson]=cb.checked;save();renderLessons();dashboard()});}
+/* flashcards */
+let queue=[],qi=0,flipped=false;
+const now=()=>Date.now();
+function cardState(i){return S.cards[i]||{status:"new",due:0,step:0}}
+function buildQueue(shuffle){const d=+$("#cardDomain").value;
+queue=CARDS.map((c,i)=>i).filter(i=>!d||CARDS[i][0]===d);
+queue.sort((a,b)=>(cardState(a).due-cardState(b).due)||a-b);
+if(shuffle)for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+qi=0;flipped=false;renderCard();}
+function renderCard(){if(!queue.length){$("#flashCard").innerHTML="No cards in this filter.";return}
+const i=queue[qi],c=CARDS[i],st=cardState(i);
+$("#flashCard").innerHTML='<div class="chip">Domain '+c[0]+(st.due<=now()?" · due":" · due "+new Date(st.due).toLocaleDateString())+'</div><div style="margin-top:14px">'+esc(flipped?c[2]:c[1])+'</div><div class="hint">'+(flipped?"Tap to see question":"Tap / Space to flip")+"</div>";
+$("#cardPos").textContent="Card "+(qi+1)+" / "+queue.length;
+$("#cardDueChip").textContent=CARDS.filter((_,j)=>cardState(j).due<=now()).length+" due now";}
+$("#flashCard").onclick=()=>{flipped=!flipped;renderCard()};
+function grade(know){const i=queue[qi],st=cardState(i);
+if(know){st.step=Math.min((st.step||0)+1,4);st.due=now()+[0,1,3,7,14][st.step]*864e5;st.status="known"}
+else{st.step=0;st.due=now()+10*6e4;st.status="learning"}
+S.cards[i]=st;save();flipped=false;qi=(qi+1)%queue.length;renderCard();dashboard();}
+$("#knowBtn").onclick=()=>grade(true);$("#stillBtn").onclick=()=>grade(false);
+$("#nextCard").onclick=()=>{qi=(qi+1)%queue.length;flipped=false;renderCard()};
+$("#prevCard").onclick=()=>{qi=(qi-1+queue.length)%queue.length;flipped=false;renderCard()};
+$("#shuffleBtn").onclick=()=>buildQueue(true);$("#cardDomain").onchange=()=>buildQueue(false);
+/* quiz */
+let quiz=null,timerInt=null;
+function startQuiz(mode){const n=mode==="mock"?25:10;let pool=QUIZ.map((q,i)=>i);
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+quiz={mode,qs:pool.slice(0,n),pos:0,answers:{},ends:Date.now()+30*6e4};
+clearInterval(timerInt);$("#quizTimer").hidden=mode!=="mock";
+if(mode==="mock"){timerInt=setInterval(()=>{const left=quiz.ends-Date.now();
+$("#quizTimer").textContent="⏱ "+Math.max(0,Math.floor(left/6e4))+":"+String(Math.max(0,Math.floor(left/1e3)%60)).padStart(2,"0");
+if(left<=0)finishQuiz()},500)}
+renderQ();}
+function renderQ(){const i=quiz.qs[quiz.pos],q=QUIZ[i];
+$("#quizPos").textContent="Question "+(quiz.pos+1)+" / "+quiz.qs.length+" · Domain "+q[0];
+$("#quizArea").innerHTML='<div class="card"><strong>'+esc(q[1])+'</strong><div id="opts">'+
+q[2].map((o,j)=>'<button class="opt" data-opt="'+j+'">'+"ABCD"[j]+". "+esc(o)+"</button>").join("")+'</div><div id="fb"></div></div>';
+$$("#opts .opt").forEach(b=>b.onclick=()=>answer(+b.dataset.opt));}
+function answer(j){const i=quiz.qs[quiz.pos],q=QUIZ[i];quiz.answers[i]=j;
+if(quiz.mode==="instant"){$$("#opts .opt").forEach((b,k)=>{b.disabled=true;
+if(k===q[3])b.classList.add("correct");else if(k===j)b.classList.add("wrong")});
+$("#fb").innerHTML='<div class="feedback"><strong>'+(j===q[3]?"✅ Correct.":"❌ Not quite — answer is "+"ABCD"[q[3]]+".")+"</strong> "+esc(q[4])+
+'</div><p><button class="btn primary" id="nextQ">'+(quiz.pos+1<quiz.qs.length?"Next question":"See results")+"</button></p>";
+$("#nextQ").onclick=nextQ;}
+else nextQ();}
+function nextQ(){quiz.pos++;quiz.pos<quiz.qs.length?renderQ():finishQuiz()}
+function finishQuiz(){clearInterval(timerInt);$("#quizTimer").hidden=true;$("#quizPos").textContent="";
+let score=0;const byD={},missed=[];
+quiz.qs.forEach(i=>{const q=QUIZ[i];byD[q[0]]=byD[q[0]]||[0,0];byD[q[0]][1]++;
+if(quiz.answers[i]===q[3]){score++;byD[q[0]][0]++}else missed.push(i)});
+const pct=Math.round(score/quiz.qs.length*100);
+S.last={pct,score,total:quiz.qs.length,mode:quiz.mode,when:new Date().toISOString()};
+if(!S.best||pct>S.best.pct)S.best=S.last;save();dashboard();
+$("#quizArea").innerHTML='<div class="card"><div class="big">'+score+" / "+quiz.qs.length+" · "+pct+'%</div><p class="muted">'+
+(pct>=80?"Exam-ready zone. Keep it warm with due cards.":pct>=65?"Close. Review misses below, re-watch those chapters.":"Good reps. Review misses, then flashcards for weak domains.")+"</p>"+
+Object.keys(byD).sort().map(d=>"<p>Domain "+d+": "+byD[d][0]+"/"+byD[d][1]+'</p><div class="bar"><i style="width:'+(byD[d][0]/byD[d][1]*100)+'%"></i></div>').join("")+
+(missed.length?"<h3>Review missed</h3>"+missed.map(i=>{const q=QUIZ[i];return "<p><strong>"+esc(q[1])+"</strong><br>Correct: "+"ABCD"[q[3]]+". "+esc(q[2][q[3]])+"<br><span class='muted'>"+esc(q[4])+"</span></p>"}).join(""):"<p>Perfect run 🎉</p>")+"</div>";}
+$("#instantBtn").onclick=()=>startQuiz("instant");$("#mockBtn").onclick=()=>startQuiz("mock");
+/* tables + cheat */
+const tableHTML=t=>"<h3>"+esc(t[0])+'</h3><div class="tablewrap"><table><tr>'+t[1].map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr>"+
+t[2].map(r=>"<tr>"+r.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("")+"</table></div>";
+$("#tables").innerHTML=TABLES.map(tableHTML).join("");
+$("#cheat").innerHTML='<div class="card"><h3>One-page essentials</h3><ul>'+
+CHAPTERS.map(c=>"<li><strong>"+esc(c[2])+":</strong> "+esc(c[4])+"</li>").join("")+"</ul></div>"+TABLES.map(tableHTML).join("");
+/* dashboard */
+function dashboard(){const doneN=CHAPTERS.filter((_,i)=>S.done[i]).length;
+const known=CARDS.filter((_,i)=>cardState(i).status==="known").length;
+const mastery=Math.round((doneN/CHAPTERS.length*.5+known/CARDS.length*.5)*100);
+$("#mastery").textContent=mastery+"%";$("#masteryBar").style.width=mastery+"%";
+$("#masteryNote").textContent=doneN+"/"+CHAPTERS.length+" lessons · "+known+"/"+CARDS.length+" cards known";
+$("#dueCount").textContent=CARDS.filter((_,i)=>cardState(i).due<=now()).length;
+$("#bestScore").textContent=S.best?S.best.pct+"%":"—";
+$("#lastScore").textContent=S.last?"Last: "+S.last.score+"/"+S.last.total+" ("+S.last.mode+")":"No quiz yet";
+$("#domainProgress").innerHTML=[1,2,3,4,5].map(d=>{const ls=CHAPTERS.map((c,i)=>[c,i]).filter(x=>x[0][0]===d);
+const dn=ls.filter(x=>S.done[x[1]]).length,p=ls.length?Math.round(dn/ls.length*100):0;
+return "<p>"+DOMAINS[d]+" — "+dn+"/"+ls.length+' lessons</p><div class="bar"><i style="width:'+p+'%"></i></div>'}).join("");
+const next=CHAPTERS.findIndex((_,i)=>!S.done[i]);
+$("#continueText").textContent=next<0?"All lessons complete. Flashcards + mocks from here.":"Next lesson: "+CHAPTERS[next][2]+" ("+tsFmt(CHAPTERS[next][1])+")";
+$("#continueBtn").onclick=()=>{show("learn");if(next>=0)document.getElementById("lesson-"+next).scrollIntoView({behavior:"smooth"})};}
+/* search */
+$("#searchBox").addEventListener("input",e=>{const q=e.target.value.trim().toLowerCase();const box=$("#searchResults");
+if(q.length<2){box.innerHTML="";return}
+const hits=[];
+CHAPTERS.forEach((c,i)=>{if((c[2]+" "+c[3].join(" ")+" "+c[4]).toLowerCase().includes(q))hits.push('<p>📘 <a href="#" data-jump="'+i+'">'+esc(c[2])+"</a> <span class='muted'>"+esc(c[4])+"</span></p>")});
+CARDS.forEach(c=>{if((c[1]+" "+c[2]).toLowerCase().includes(q))hits.push("<p>🃏 <strong>"+esc(c[1])+"</strong> <span class='muted'>"+esc(c[2])+"</span></p>")});
+box.innerHTML='<div class="card" style="margin-top:10px">'+(hits.slice(0,12).join("")||"<p class='muted'>No matches.</p>")+"</div>";
+$$("[data-jump]").forEach(a=>a.onclick=ev=>{ev.preventDefault();show("learn");
+document.getElementById("lesson-"+a.dataset.jump).scrollIntoView({behavior:"smooth"})});});
+/* keyboard */
+document.addEventListener("keydown",e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+const views=["dash","learn","cards","quiz","tables","plan","cheat"];
+if(e.key>="1"&&e.key<="7")show(views[+e.key-1]);
+if($("#view-cards").classList.contains("active")){
+if(e.code==="Space"){e.preventDefault();flipped=!flipped;renderCard()}
+if(e.key.toLowerCase()==="k")grade(true);if(e.key.toLowerCase()==="l")grade(false);}});
+renderLessons();buildQueue(false);dashboard();
+</script>
+</body>
+</html>
